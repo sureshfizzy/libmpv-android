@@ -2,7 +2,7 @@ diff --git a/video/out/opengl/context_android.c b/video/out/opengl/context_andro
 index 0a12cf8..b3e7d2a 100644
 --- a/video/out/opengl/context_android.c
 +++ b/video/out/opengl/context_android.c
-@@ -17,12 +17,40 @@
+@@ -17,12 +17,44 @@
 
  #include <EGL/egl.h>
  #include <EGL/eglext.h>
@@ -47,7 +47,7 @@ index 0a12cf8..b3e7d2a 100644
  struct priv {
      struct GL gl;
      EGLDisplay egl_display;
-@@ -68,11 +96,21 @@ static bool android_init(struct ra_ctx *ctx)
+@@ -68,13 +100,17 @@ static bool android_init(struct ra_ctx *ctx)
      }
 
      EGLConfig config;
@@ -69,7 +69,7 @@ index 0a12cf8..b3e7d2a 100644
 
      p->egl_surface = eglCreateWindowSurface(p->egl_display, config,
                                      (EGLNativeWindowType)native_window, NULL);
-@@ -112,8 +150,9 @@ static bool android_reconfig(struct ra_ctx *ctx)
+@@ -112,8 +148,9 @@ static bool android_reconfig(struct ra_ctx *ctx)
      // Update window geometry to prevent screen tearing
      ANativeWindow *native_window = vo_android_native_window(ctx->vo);
      if (native_window) {

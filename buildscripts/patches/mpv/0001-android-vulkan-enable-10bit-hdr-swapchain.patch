@@ -34,7 +34,7 @@ index 512830d..5f2c4a5 100644
  static void android_uninit(struct ra_ctx *ctx)
  {
      struct priv *p = ctx->priv;
-@@ -48,6 +66,12 @@ static bool android_init(struct ra_ctx *ctx)
+@@ -48,6 +66,13 @@ static bool android_init(struct ra_ctx *ctx)
      if (!mpvk_init(vk, ctx, VK_KHR_ANDROID_SURFACE_EXTENSION_NAME))
          goto fail;
 
@@ -48,7 +48,7 @@ index 512830d..5f2c4a5 100644
      VkAndroidSurfaceCreateInfoKHR info = {
           .sType = VK_STRUCTURE_TYPE_ANDROID_SURFACE_CREATE_INFO_KHR,
           .window = vo_android_native_window(ctx->vo)
-@@ -80,8 +104,9 @@ static bool android_reconfig(struct ra_ctx *ctx)
+@@ -80,8 +105,9 @@ static bool android_reconfig(struct ra_ctx *ctx)
      // Update window geometry to prevent screen tearing
      ANativeWindow *native_window = vo_android_native_window(ctx->vo);
      if (native_window) {
